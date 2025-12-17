@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2 style="margin: 0; font-size: 2rem; color: var(--text-main);">My Tasks</h2>
+        <span style="color: var(--text-secondary);">Welcome, {{ current_user.username }}</span>
+    </div>
+
+    <!-- Add Task Form -->
+    <div
+        style="background: var(--surface); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 2rem;">
+        <form method="POST" action="" style="display: flex; gap: 1rem;">
+            <input type="text" name="title" placeholder="Add New Task" required style="margin: 0; flex: 1;">
+            <button class="btn" type="submit">Add Task</button>
+        </form>
+    </div>
+
+    <!-- Task List -->
+    {% if todos %}
+    <div class="todo-list">
+        {% for todo in todos %}
+        <div class="todo-item {{ 'completed' if todo.complete else '' }}">
+            <span style="font-size: 1.1rem; font-weight: 500;">{{ todo.title }}</span>
+            <div class="actions">
+                <a href="{{ url_for('update', todo_id=todo.id) }}" class="btn btn-sm btn-secondary">
+                    {{ 'Undo' if todo.complete else 'Complete' }}
+                </a>
+                <a href="{{ url_for('delete', todo_id=todo.id) }}" class="btn btn-sm btn-danger">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+        <p>No tasks yet. Add one above to get started!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
